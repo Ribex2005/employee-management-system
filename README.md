@@ -16,7 +16,6 @@ The application provides a basic interface for managing employee information thr
 * **Java**
 * **Spring Boot**
 * **HTML**
-* **CSS**
 
 ## Future Improvements
 
