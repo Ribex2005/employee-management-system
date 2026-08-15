@@ -1,51 +1,40 @@
 package com.Rib.employee;
 
 import org.springframework.web.bind.annotation.*;
-import java.util.*;
+
+import java.util.Collection;
 
 @RestController
 @RequestMapping("/employees")
 @CrossOrigin(origins = "*")
-public class EmployeeController 
-{
+public class EmployeeController {
 
-    private final Map<Integer, Employee> employeeMap = new HashMap<>();
+    private final EmployeeService service;
+
+    public EmployeeController(EmployeeService service) {
+        this.service = service;
+    }
 
     @PostMapping("/add")
-    public String addEmployee(@RequestBody Employee employee) 
-    {
-        employeeMap.put(employee.getId(), employee);
-        return "Employee added";
+    public String addEmployee(@RequestBody Employee employee) {
+        return service.addEmployee(employee);
     }
 
     @GetMapping("/all")
-    public Collection<Employee> getAllEmployees() 
-    {
-        return employeeMap.values();
+    public Collection<Employee> getAllEmployees() {
+        return service.getAllEmployees();
     }
 
     @PutMapping("/update/{id}")
-    public String updateEmployee(@PathVariable int id, @RequestBody Employee employee) 
-    {
-        if (employeeMap.containsKey(id)) 
-        {
-            employeeMap.put(id, employee);
-            return "Employee updated";
-        } 
-        else 
-            return "Employee not found";
-        
+    public String updateEmployee(
+            @PathVariable int id,
+            @RequestBody Employee employee) {
+
+        return service.updateEmployee(id, employee);
     }
 
     @DeleteMapping("/delete/{id}")
-    public String deleteEmployee(@PathVariable int id) 
-    {
-        if (employeeMap.containsKey(id)) 
-        {
-            employeeMap.remove(id);
-            return "Employee deleted";
-        } else 
-            return "Employee not found";
-        
+    public String deleteEmployee(@PathVariable int id) {
+        return service.deleteEmployee(id);
     }
 }
