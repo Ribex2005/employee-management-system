@@ -97,7 +97,7 @@ The **Controller layer** handles incoming HTTP requests, while the **Service lay
 
 Possible future enhancements include:
 
-* Persistent database storage using MySQL or PostgreSQL
+* Persistent database storage using MySQL
 * Spring Data JPA
 * Input validation
 * Centralized exception handling
