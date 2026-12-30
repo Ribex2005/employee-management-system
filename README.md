@@ -1,105 +1,117 @@
-## README
-
 # Employee Management System
 
-A Java-based Employee Management System built using Spring Boot and REST APIs. The application provides CRUD operations for managing employee records and follows a simple layered approach using Controller and Service layers.
-
-## Features
-
-* Add a new employee
-* View all employees
-* Update employee details
-* Delete an employee
-* In-memory employee data storage using `HashMap`
-* RESTful API endpoints
-* Separation of request handling and employee management logic using Controller and Service layers
+A RESTful Employee Management System developed using **Java, Spring Boot, Spring Data JPA, and PostgreSQL**. The application provides CRUD (Create, Read, Update, Delete) operations for managing employee records through REST APIs.
 
 ## Tech Stack
 
-* **Language:** Java
-* **Framework:** Spring Boot
-* **API:** REST API
-* **Data Storage:** Java `HashMap`
-* **Architecture:** Controller-Service layered approach
+- **Language:** Java
+- **Framework:** Spring Boot
+- **Database:** PostgreSQL
+- **ORM:** Hibernate / Spring Data JPA
+- **Build Tool:** Maven
+- **API Testing:** Postman
 
-## Project Structure
+## Features
+
+- Add new employee records.
+- Retrieve all employees.
+- Update employee details using employee ID.
+- Delete employee records.
+- Persist employee data in PostgreSQL.
+- Expose RESTful APIs for employee management.
+
+## Project Architecture
+
+The application follows a layered architecture:
 
 ```text
-src/main/java/com/Rib/employee/
-│
-├── Employee.java
-├── EmployeeController.java
-├── EmployeeService.java
-└── EmployeeManagementApplication.java
+Controller
+    |
+    v
+Service
+    |
+    v
+Repository
+    |
+    v
+PostgreSQL Database
 ```
 
-### Components
-
-**Employee.java**
-
-Represents an employee and contains:
-
-* ID
-* Name
-* Department
-* Salary
-
-**EmployeeController.java**
-
-Handles HTTP requests and exposes the REST API endpoints.
-
-**EmployeeService.java**
-
-Contains the employee management logic and manages the in-memory employee collection.
-
-**EmployeeManagementApplication.java**
-
-The main Spring Boot application class responsible for starting the application.
+- **Employee:** Represents the employee entity with ID, name, department, and salary.
+- **EmployeeController:** Handles incoming HTTP requests.
+- **EmployeeService:** Contains the business logic.
+- **EmployeeRepository:** Uses Spring Data JPA to interact with the database.
+- **EmployeeManagementApplication:** Main Spring Boot application class.
 
 ## API Endpoints
 
-| Method | Endpoint                 | Description            |
-| ------ | ------------------------ | ---------------------- |
-| POST   | `/employees/add`         | Add an employee        |
-| GET    | `/employees/all`         | Retrieve all employees |
-| PUT    | `/employees/update/{id}` | Update an employee     |
-| DELETE | `/employees/delete/{id}` | Delete an employee     |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/employees/add` | Add an employee |
+| GET | `/employees/all` | Retrieve all employees |
+| PUT | `/employees/update/{id}` | Update an employee |
+| DELETE | `/employees/delete/{id}` | Delete an employee |
 
-## Data Storage
+## Employee Data Model
 
-The application currently uses:
+Each employee record contains:
 
-```java
-Map<Integer, Employee>
+| Field | Description |
+|---|---|
+| id | Auto-generated employee ID |
+| name | Employee name |
+| department | Employee department |
+| salary | Employee salary |
+
+## Database Configuration
+
+The application uses PostgreSQL with Spring Data JPA.
+
+Create a database named `employee_db` and configure the database connection in `application.properties`.
+
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/employee_db
+spring.datasource.username=${DB_USERNAME}
+spring.datasource.password=${DB_PASSWORD}
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
 ```
 
-with the employee ID as the key.
+Set the database credentials through environment variables rather than committing passwords to GitHub.
 
-This provides simple in-memory storage without requiring an external database.
+## Running the Application
 
-## Architecture
+1. Clone the repository:
 
-The application follows a simple layered approach:
+```bash
+git clone <your-repository-url>
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd employee-management
+```
+
+3. Configure PostgreSQL credentials.
+
+4. Run the application:
+
+```bash
+mvn spring-boot:run
+```
+
+The application runs at:
 
 ```text
-Client
-   ↓
-EmployeeController
-   ↓
-EmployeeService
-   ↓
-HashMap
+http://localhost:8080
 ```
 
-The **Controller layer** handles incoming HTTP requests, while the **Service layer** contains the employee management logic. The `HashMap` acts as the in-memory data store.
+## Future Enhancements
 
-## Future Improvements
-
-Possible future enhancements include:
-
-* Persistent database storage using MySQL
-* Spring Data JPA
-* Input validation
-* Centralized exception handling
-* Authentication and authorization
-* Employee search and filtering
+- Deploy the application to a cloud platform.
+- Add input validation and global exception handling.
+- Implement authentication and authorization using Spring Security.
+- Add automated unit and integration tests.
