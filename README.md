@@ -1,6 +1,6 @@
 # Employee Management System
 
-A RESTful Employee Management System developed using **Java, Spring Boot, Spring Data JPA, and PostgreSQL**. The application provides CRUD (Create, Read, Update, Delete) operations for managing employee records through REST APIs.
+A RESTful Employee Management System developed using **Java, Spring Boot, Spring Data JPA, Hibernate, and PostgreSQL**. The application provides CRUD (Create, Read, Update, Delete) operations for managing employee records through REST APIs.
 
 ## Tech Stack
 
@@ -17,8 +17,8 @@ A RESTful Employee Management System developed using **Java, Spring Boot, Spring
 - Retrieve all employees.
 - Update employee details using employee ID.
 - Delete employee records.
-- Persist employee data in PostgreSQL.
-- Expose RESTful APIs for employee management.
+- Persistent employee data storage using PostgreSQL.
+- RESTful API architecture.
 
 ## Project Architecture
 
@@ -37,10 +37,10 @@ Repository
 PostgreSQL Database
 ```
 
-- **Employee:** Represents the employee entity with ID, name, department, and salary.
+- **Employee:** JPA entity representing employee records.
 - **EmployeeController:** Handles incoming HTTP requests.
-- **EmployeeService:** Contains the business logic.
-- **EmployeeRepository:** Uses Spring Data JPA to interact with the database.
+- **EmployeeService:** Contains business logic.
+- **EmployeeRepository:** Uses Spring Data JPA to interact with PostgreSQL.
 - **EmployeeManagementApplication:** Main Spring Boot application class.
 
 ## API Endpoints
@@ -54,8 +54,6 @@ PostgreSQL Database
 
 ## Employee Data Model
 
-Each employee record contains:
-
 | Field | Description |
 |---|---|
 | id | Auto-generated employee ID |
@@ -67,7 +65,7 @@ Each employee record contains:
 
 The application uses PostgreSQL with Spring Data JPA.
 
-Create a database named `employee_db` and configure the database connection in `application.properties`.
+Create a database named `employee_db` and configure the connection using environment variables.
 
 ```properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/employee_db
@@ -79,23 +77,23 @@ spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
 ```
 
-Set the database credentials through environment variables rather than committing passwords to GitHub.
+Never commit database credentials to GitHub.
 
 ## Running the Application
 
 1. Clone the repository:
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Ribex2005/employee-management-system.git
 ```
 
 2. Navigate to the project directory:
 
 ```bash
-cd employee-management
+cd employee-management-system
 ```
 
-3. Configure PostgreSQL credentials.
+3. Configure PostgreSQL and the required environment variables.
 
 4. Run the application:
 
@@ -105,13 +103,13 @@ mvn spring-boot:run
 
 The application runs at:
 
-```text
-http://localhost:8080
-```
+`http://localhost:8080`
 
 ## Future Enhancements
 
-- Deploy the application to a cloud platform.
-- Add input validation and global exception handling.
-- Implement authentication and authorization using Spring Security.
-- Add automated unit and integration tests.
+- Cloud deployment.
+- Input validation and centralized exception handling.
+- Authentication and authorization using Spring Security.
+- Employee search and filtering.
+- Pagination.
+- Automated unit and integration testing.

@@ -1,33 +1,38 @@
+
 package com.Rib.employee;
 
 import org.springframework.stereotype.Service;
-
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
 
 @Service
 public class EmployeeService {
 
-    private final Map<Integer, Employee> employeeMap = new HashMap<>();
+    private final EmployeeRepository repository;
+
+    public EmployeeService(EmployeeRepository repository) {
+        this.repository = repository;
+    }
 
     // Add employee
     public String addEmployee(Employee employee) {
-        employeeMap.put(employee.getId(), employee);
-        return "Employee added";
+        repository.save(employee);
+        return "Employee added successfully";
     }
 
     // Get all employees
-    public Collection<Employee> getAllEmployees() {
-        return employeeMap.values();
+    public List<Employee> getAllEmployees() {
+        return repository.findAll();
     }
 
     // Update employee
     public String updateEmployee(int id, Employee employee) {
 
-        if (employeeMap.containsKey(id)) {
-            employeeMap.put(id, employee);
-            return "Employee updated";
+        if (repository.existsById(id)) {
+
+            employee.setId(id);
+            repository.save(employee);
+
+            return "Employee updated successfully";
         }
 
         return "Employee not found";
@@ -36,9 +41,9 @@ public class EmployeeService {
     // Delete employee
     public String deleteEmployee(int id) {
 
-        if (employeeMap.containsKey(id)) {
-            employeeMap.remove(id);
-            return "Employee deleted";
+        if (repository.existsById(id)) {
+            repository.deleteById(id);
+            return "Employee deleted successfully";
         }
 
         return "Employee not found";
